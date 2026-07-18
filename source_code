@@ -1,0 +1,53 @@
+-- Initialize Database
+CREATE DATABASE IF NOT EXISTS ECOMMERCE;
+USE ECOMMERCE;
+
+-- Create Customers Table
+CREATE TABLE costomers (
+    c_id INT PRIMARY KEY,
+    c_name VARCHAR(50),
+    PHONE_NUMBER VARCHAR(50),
+    join_Date DATE
+);
+
+-- Create Products Table
+CREATE TABLE products (
+    p_id INT PRIMARY KEY,
+    p_name VARCHAR(100) NOT NULL,
+    price INT,
+    stock INT
+);
+
+-- Create Purchases Table
+CREATE TABLE purchases (
+    pu_id INT PRIMARY KEY,
+    p_id INT NOT NULL,
+    value INT NOT NULL,
+    pu_date DATE NOT NULL,
+    FOREIGN KEY (p_id) REFERENCES products(p_id)
+);
+
+-- Seed Data into Customers (costomers)
+INSERT INTO costomers (c_id, c_name, PHONE_NUMBER, join_Date) VALUES
+(1, 'jonny bhaiya', '9997778891', '2024-08-18'),
+(2, 'Shailesh lodha', '9997778882', '2024-08-18'),
+(3, 'abhishek bhaiya', '999777451',  '2024-08-18'),
+(4, 'pandey bhaiya', '9997771891', '2024-08-18'),
+(5, 'valecha bhaiya', '9997719891', '2024-08-18'),
+(6, 'kale bhaiya', '9997771791', '2024-08-18');
+
+-- Seed Data into Products
+INSERT INTO products (p_id, p_name, price, stock) VALUES
+(101, 'Laptop', 75000, 15),
+(102, 'Smartphone', 25000, 30),
+(103, 'Wireless Headphones', 35000, 50),
+(104, 'Smart Watch', 5000, 40),
+(105, 'Bluetooth Speaker', 2200, 25);
+
+-- Seed Data into Purchases
+INSERT INTO purchases (pu_id, p_id, value, pu_date) VALUES
+(1001, 101, 75000, '2026-07-15'),
+(1002, 103, 70000, '2026-07-16'),
+(1003, 102, 25000, '2026-07-17'),
+(1004, 105, 4400, '2026-07-18'),
+(1005, 101, 150000, '2026-07-18');
